@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微观金属 · 首映选片</title><meta name="theme-color" content="#080d15">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css">
+<style>
+body{background:radial-gradient(ellipse at top right,#13263a,#080d15 64%);min-height:100vh}
+header,.lead,.picks,.debug{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{border-bottom:1px solid #29364a;padding:19px 0;margin-bottom:40px}
+header>a:last-child{color:var(--mint);font-size:14px}
+main{max-width:1480px!important;margin-bottom:55px!important}
+.lead{gap:4%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);align-items:center}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:15px;display:block;border:1px solid #29394b}
+h1{margin:14px 0 15px;font-weight:700;font-size:clamp(26px,3.1vw,49px)}
+p{margin-block:14px 20px;font-size:16px}
+#marks{display:grid;gap:8px;margin-bottom:16px}
+#marks button{font-size:15px;flex:none;line-height:1.5;color:var(--ink);background:#192738;border:1px solid #2d4159;border-radius:9px;padding:10px 14px;text-align:left}
+#marks button:hover{border-color:var(--mint)}
+#marks span{color:var(--mint);margin-right:15px}
+h2{margin:36px 0 18px}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);align-items:start;gap:18px}
+.picks img{width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;margin-bottom:10px;border:2px solid transparent}
+.picks a:hover,.picks .selected{color:var(--sand)}
+.picks .selected img{border-color:var(--sand)}
+.picks b{font-size:16px;font-weight:600}
+.picks small{display:block;font-size:14px;margin-top:4px}
+@media(max-width:850px){.lead{grid-template-columns:1fr;gap:20px}.picks{grid-template-columns:repeat(2,1fr);gap:16px}header{margin-bottom:23px}.picks b{font-size:14px}p{font-size:15px}#marks button{font-size:14px}h2{margin-top:25px}}
+</style></head><body>
+<main class="wrap"><header><a class="brand" href="./"><img src="assets/icon.svg" alt="" width="42" height="42"><span>微观金属<small>MICROMETALS</small></span></a>
+<a href="https://github.com/freshman-sustc/MicroMetals-Web" rel="noreferrer">了解系列 ↗</a></header>
+<section class="lead"><video controls playsinline preload="metadata" poster="assets/tiles/01.webp" src="media/01.mp4"></video>
+<div><div class="kicker"><i></i>精选放映　/　<span id="ep">第 01 期</span></div>
+<h1>断裂前一刻</h1><p id="syn">金属断开前，最细能有多细？从一块管线钢的断口，一路看到只剩一列原子的金属细颈。</p><div id="marks"></div><a class="text-link" href="sources/01.html" target="_blank" rel="noreferrer">图像与研究出处 ↗</a></div></section>
+<h2>第一季 · 显微镜与表征方法</h2><div class="picks"></div>
+</main>
+<script>
+const films=[{"id": "01", "group": "methods", "name": "断裂前一刻", "topic": "电子显微镜下的金属", "short": "SEM · TEM", "lead": "金属断开前，最细能有多细？从一块管线钢的断口，一路看到只剩一列原子的金属细颈。", "marks": [[17, "俯看钢的断口"], [101, "追踪金的细颈"]], "source": "sources/01.html"}, {"id": "02", "group": "methods", "name": "水珠上的水珠", "topic": "环境扫描电子显微镜", "short": "ESEM", "lead": "大水珠上怎么还会有小水珠？盯住铜片上的同一滴水，看看降压前后先消失的是谁。", "marks": [[86, "给水珠编号"], [106, "降压，再看同一处"]], "source": "sources/02.html"}, {"id": "03", "group": "methods", "name": "消失的黑线", "topic": "透射电子显微镜下的位错", "short": "TEM", "lead": "一条黑线在两张照片间消失了。钢里的位错去哪儿了？先检查显微镜选中了哪一束电子。", "marks": [[50, "从晶格看一条线"], [88, "对齐同一片区域"]], "source": "sources/03.html"}, {"id": "04", "group": "methods", "name": "藏起来的晶界", "topic": "电子背散射衍射（EBSD）", "short": "EBSD", "lead": "三个测点看起来都发黄，哪两个点之间藏着晶界？把颜色放下，比较它们的完整取向。", "marks": [[49, "先找带，再找交点"], [106, "把角度标回地图"]], "source": "sources/04.html"}, {"id": "05", "group": "methods", "name": "白点之外", "topic": "能谱分析（EDS）", "short": "EDS", "lead": "亮颗粒里有什么？不锈钢的胞壁上又有什么？把同一区域的电子像、元素图和谱线对齐。", "marks": [[75, "比较同一颗粒"], [114, "沿线穿过胞壁"]], "source": "sources/05.html"}], $=s=>document.querySelector(s),v=$('video');
+function show(id,play){
+ const e=films.find(t=>t.id===id)||films[0];
+ if(v.getAttribute('src')!=='media/'+e.id+'.mp4'){v.poster='assets/tiles/'+e.id+'.webp';v.src='media/'+e.id+'.mp4'}
+ $('h1').textContent=e.name;$('#ep').textContent='第 '+e.id+' 期';$('#syn').textContent=e.lead;
+ $('.text-link').href=e.source;
+ $('#marks').replaceChildren();
+ for(const [t,txt] of e.marks){
+  const b=document.createElement('button'),tag=document.createElement('span');
+  tag.textContent='定格 '+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  b.append(tag,txt);b.onclick=()=>{v.pause();v.currentTime=t};$('#marks').append(b);
+ }
+ for(const a of document.querySelectorAll('.picks a'))a.classList.toggle('selected',a.dataset.key===e.id);
+ if(play){v.play().catch(()=>{});v.scrollIntoView({block:'nearest'})}
+}
+for(const e of films){
+ const a=document.createElement('a'),img=new Image(),b=document.createElement('b'),s=document.createElement('small');
+ a.href='#/watch/'+e.id;a.dataset.key=e.id;img.src='assets/tiles/'+e.id+'.webp';img.alt='';b.textContent=e.id+'　'+e.name;s.textContent=e.short+' · 02:00';a.append(img,b,s);
+ a.onclick=ev=>{if(ev.ctrlKey||ev.metaKey)return;ev.preventDefault();history.pushState({},'',a.href);show(e.id,true)};
+ $('.picks').append(a);
+}
+function here(){show(location.hash.split('/').pop(),false)}
+addEventListener('popstate',here);here();
+</script></body></html>

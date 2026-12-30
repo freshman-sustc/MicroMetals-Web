@@ -1,0 +1,7 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="a" x1=".2" x2=".6" y2=".96"><stop stop-color="#acfaff"/><stop offset="1" stop-color="#4cb9d6"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".2" r=".9"><stop stop-color="#fff1ae"/><stop offset=".5" stop-color="#ffd087"/><stop offset="1" stop-color="#ed984d"/></radialGradient></defs>
+<path d="M32 7v25m21.65 12.5L32 32l-21.65 12.5" stroke="#8bcfe5" stroke-width="2.35" opacity=".55" fill="none"/>
+<path d="M10.35 19.5L32 32l21.65-12.5M32 32v25" stroke="#9ae9ff" stroke-width="3" fill="none"/>
+<polygon points="32.0,7.0 53.65,19.5 53.65,44.5 32.0,57.0 10.35,44.5 10.35,19.5" stroke="url(#a)" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+<circle cx="32.0" cy="7.0" r="5.8" fill="url(#a)"/><circle cx="53.65" cy="19.5" r="5.8" fill="url(#a)"/><circle cx="53.65" cy="44.5" r="5.8" fill="url(#a)"/><circle cx="32.0" cy="57.0" r="5.8" fill="url(#a)"/><circle cx="10.35" cy="44.5" r="5.8" fill="url(#a)"/><circle cx="10.35" cy="19.5" r="5.8" fill="url(#a)"/><circle cx="32" cy="32" r="10" fill="#14273c"/><circle cx="32" cy="32" r="8.5" fill="url(#b)"/></svg>
