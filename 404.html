@@ -1,7 +1,15 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>回到微观金属</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/MicroMetals-Web/style.css"><link rel="icon" href="/MicroMetals-Web/assets/icon.svg"></head>
+<link rel="stylesheet" href="/MicroMetals-Web/style.css"><link rel="icon" href="/MicroMetals-Web/assets/icon.svg"><script>
+(function(){
+  const movie=/^\/MicroMetals-Web\/media\/(0[1-9]|[1-8][0-9]|9[0-8]|T0[1-9]|T1[0-2])\.mp4$/.exec(location.pathname);
+  if(!movie)return;
+  const time=/^#t=(?:npt:)?(\d{1,3}(?:\.\d{1,6})?)(?:,\d+(?:\.\d+)?)?$/.exec(location.hash);
+  const seek=time&&Number(time[1])<120?"?t="+time[1]:"";
+  location.replace("/MicroMetals-Web/#/watch/"+movie[1]+seek);
+})();
+</script></head>
 <body class="refs"><main><img src="/MicroMetals-Web/assets/icon.svg" alt="" width="60" height="60">
 <h1>没有找到这个页面</h1><p>可以回到放映厅，按期号、研究问题或技术名称查找作品。</p>
 <a class="button primary" href="/MicroMetals-Web/">回到放映厅</a></main></body></html>

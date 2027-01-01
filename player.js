@@ -1,5 +1,11 @@
 "use strict";
-// The only movie source is the verified web edition in this site's media folder.
+// Generated from the approved playback manifest. Only explicit IDs resolve to a movie.
+const movieRoot="https://github.com/freshman-sustc/MicroMetals-Web/releases/download/";
+const movieFiles=Object.freeze({"01":"Season-01/01.mp4","02":"Season-01/02.mp4","03":"Season-01/03.mp4","04":"Season-01/04.mp4","05":"Season-01/05.mp4","06":"Season-01/06.mp4","07":"Season-01/07.mp4","08":"Season-01/08.mp4","09":"Season-01/09.mp4","10":"Season-01/10.mp4","11":"Season-01/11.mp4","12":"Season-01/12.mp4","13":"Season-01/13.mp4","14":"Season-01/14.mp4","15":"Season-01/15.mp4","16":"Season-01/16.mp4","17":"Season-01/17.mp4","18":"Season-01/18.mp4","19":"Season-01/19.mp4","20":"Season-01/20.mp4","21":"Season-01/21.mp4","22":"Season-01/22.mp4","23":"Season-01/23.mp4","24":"Season-01/24.mp4","25":"Season-01/25.mp4","26":"Season-01/26.mp4","27":"Season-01/27.mp4","28":"Season-01/28.mp4","29":"Season-01/29.mp4","30":"Season-01/30.mp4","31":"Season-02/31.mp4","32":"Season-02/32.mp4","33":"Season-02/33.mp4","34":"Season-02/34.mp4","35":"Season-02/35.mp4","36":"Season-02/36.mp4","37":"Season-02/37.mp4","38":"Season-02/38.mp4","39":"Season-02/39.mp4","40":"Season-02/40.mp4","41":"Season-02/41.mp4","42":"Season-02/42.mp4","43":"Season-02/43.mp4","44":"Season-02/44.mp4","45":"Season-02/45.mp4","46":"Season-02/46.mp4","47":"Season-02/47.mp4","48":"Season-02/48.mp4","49":"Season-02/49.mp4","50":"Season-02/50.mp4","51":"Season-02/51.mp4","52":"Season-02/52.mp4","53":"Season-02/53.mp4","54":"Season-02/54.mp4","55":"Season-02/55.mp4","56":"Season-02/56.mp4","57":"Season-02/57.mp4","58":"Frontier/58.mp4","59":"Frontier/59.mp4","60":"Frontier/60.mp4","61":"Frontier/61.mp4","62":"Frontier/62.mp4","63":"Frontier/63.mp4","64":"Frontier/64.mp4","65":"Frontier/65.mp4","66":"Frontier/66.mp4","67":"Frontier/67.mp4","68":"Frontier/68.mp4","69":"Frontier/69.mp4","70":"Frontier/70.mp4","71":"Frontier/71.mp4","72":"Frontier/72.mp4","73":"Frontier/73.mp4","74":"Addenda/74.mp4","75":"Addenda/75.mp4","76":"Addenda/76.mp4","77":"Addenda/77.mp4","78":"Addenda/78.mp4","79":"Addenda/79.mp4","80":"Addenda/80.mp4","81":"Addenda/81.mp4","82":"Addenda/82.mp4","83":"Addenda/83.mp4","84":"Reading/84.mp4","85":"Reading/85.mp4","86":"Reading/86.mp4","87":"Reading/87.mp4","88":"Reading/88.mp4","89":"Reading/89.mp4","90":"Reading/90.mp4","91":"Reading/91.mp4","92":"Reading/92.mp4","93":"Reading/93.mp4","94":"Reading/94.mp4","95":"Reading/95.mp4","96":"Reading/96.mp4","97":"Reading/97.mp4","98":"Reading/98.mp4","T01":"Specials/T01.mp4","T02":"Specials/T02.mp4","T03":"Specials/T03.mp4","T04":"Specials/T04.mp4","T05":"Specials/T05.mp4","T06":"Specials/T06.mp4","T07":"Specials/T07.mp4","T08":"Specials/T08.mp4","T09":"Specials/T09.mp4","T10":"Specials/T10.mp4","T11":"Specials/T11.mp4","T12":"Specials/T12.mp4"});
+function movieSource(e){
+  if(!Object.hasOwn(movieFiles,e.id))throw new RangeError("Unknown movie");
+  return movieRoot+movieFiles[e.id]+(movieRoot==="media/"&&e.version?"?v="+e.version:"");
+}
 function watchPage(e,list){
   const pos=list.ids.indexOf(e.id),g=groupOf(e);
   const groupLink=list.route?"#/route/"+list.route.id:list.id==="saved"?"#/mine":"#/library/"+(list.id==="all"?"":list.id);
@@ -427,7 +433,7 @@ function createPlayer(e,query){
   drawPins();update(from);updateSpeed();
   try{video.volume=state.volume;video.muted=state.muted}catch{}
   updateSound();busy(true);requestAnimationFrame(queuePosition);
-  video.src="media/"+e.id+".mp4"+(e.version?"?v="+e.version:"");
+  video.src=movieSource(e);
   if(expectPlayback)tryPlay();else{start.hidden=true;video.load()}
   return {
     e,list,video,handleKey,handlers,
